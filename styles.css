@@ -192,7 +192,7 @@ html:not(.js) .work-toggle { display: none; }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 /* Spec to story: the signature */
-.spec .head p { font-size: var(--text-sm); color: var(--color-muted); }
+.spec .head p, .spec-label { font-size: var(--text-lg); font-weight: 500; color: var(--color-ink-2); max-width: 28ch; }
 .pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-2xl); margin: 0; padding: 0; list-style: none; }
 .pairs li { display: grid; align-content: start; gap: var(--space-lg); }
 .who { font-size: var(--text-sm); font-weight: 500; }
