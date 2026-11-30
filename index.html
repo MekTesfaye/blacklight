@@ -17,7 +17,7 @@
     <a class="wordmark" href="#top" aria-label="Blacklight Studios, back to top">Blacklight Studios</a>
     <ul class="nav__links">
       <li class="nav__more"><a href="#work">Work</a></li>
-      <li class="nav__more"><a href="#services">Services</a></li>
+      <li class="nav__more"><a href="#do">What I do</a></li>
       <li class="nav__more"><a href="#about">About</a></li>
       <li><a class="btn btn--line" href="#contact" data-interest="Enquiry">Get in touch</a></li>
     </ul>
@@ -50,30 +50,55 @@
   <section class="section tint work" id="work" aria-labelledby="work-head">
     <div class="container">
       <div class="seam" aria-hidden="true"></div>
-      <div class="head">
+      <div class="head" data-reveal>
         <h2 id="work-head">Two summits and a first in space.</h2>
         <p>Brand, campaigns, PR and media for New Zealand’s national aerospace summit, and PR for Mark Rocket.</p>
       </div>
       <ol class="summits">
-        <li>
+        <li class="work-card" data-reveal>
           <figure class="shot" data-slot="summit-2025">
             <img src="media/summit-2025-open-skies-1600.jpg" srcset="media/summit-2025-open-skies-960.jpg 960w, media/summit-2025-open-skies-1600.jpg 1600w" sizes="(min-width: 60rem) 45vw, 100vw" width="1600" height="1200" alt="The NZ Aerospace Summit 2025 stage in Christchurch, the Open Skies brand on the big screens" loading="lazy" style="object-position: 50% 30%">
           </figure>
           <p class="year">2025</p>
-          <h3>Open Skies</h3>
-          <p>I built the brand and ran the national campaign. Record ticket revenue, 750+ attendees.</p>
+          <div class="work-card__main">
+            <h3 id="work-2025-title">Open Skies</h3>
+            <p class="work-card__lead">I built the brand and ran the national campaign. Record ticket revenue, 750+ attendees.</p>
+            <button type="button" class="work-toggle" aria-expanded="false" aria-controls="work-2025-panel">
+              <span class="work-toggle__more">Learn more</span>
+              <span class="work-toggle__less">Show less</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <div class="work-panel" id="work-2025-panel" role="region" aria-labelledby="work-2025-title">
+              <div class="work-panel__inner">
+                <p>I designed the Open Skies identity for the NZ Aerospace Summit in Christchurch and ran the national campaign. That included the landing page, a print flyer and the media kit. Attendance lifted about 20% year on year, and the Summit finished with 750+ attendees and record ticket revenue.</p>
+                <p>During my time leading marketing at Aerospace New Zealand, I also grew the LinkedIn following from 2,500 to 9,000+, and the email list from 1,900 to 3,000, with open rates around 55%.</p>
+              </div>
+            </div>
+          </div>
         </li>
-        <li>
+        <li class="work-card" data-reveal>
           <figure class="shot" data-slot="summit-2026">
             <img src="media/summit-2026-look-up-1600.jpg" srcset="media/summit-2026-look-up-960.jpg 960w, media/summit-2026-look-up-1600.jpg 1600w" sizes="(min-width: 60rem) 45vw, 100vw" width="1600" height="1131" alt="The venue’s LED wall at the NZ Aerospace Summit 2026 reading Look Up, Lean In, under a mirrored ceiling" loading="lazy" style="object-position: 50% 62%">
           </figure>
           <p class="year">2026</p>
-          <h3>Look Up, Lean In</h3>
-          <p>I set the theme and ran the campaign. Record ticket revenue, 600+ attendees, every target hit.</p>
+          <div class="work-card__main">
+            <h3 id="work-2026-title">Look Up, Lean In</h3>
+            <p class="work-card__lead">I set the theme and ran the campaign. Record ticket revenue, 600+ attendees, every target hit.</p>
+            <button type="button" class="work-toggle" aria-expanded="false" aria-controls="work-2026-panel">
+              <span class="work-toggle__more">Learn more</span>
+              <span class="work-toggle__less">Show less</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <div class="work-panel" id="work-2026-panel" role="region" aria-labelledby="work-2026-title">
+              <div class="work-panel__inner">
+                <p>I set the theme, Look Up, Lean In, and ran the campaign. I advised on promotion strategy and channels, created promotional material and branded content templates, and handled PR and media. Ticket revenue was a record, with 600+ attendees and every target hit.</p>
+              </div>
+            </div>
+          </div>
         </li>
       </ol>
 
-      <article class="case" aria-labelledby="case-head">
+      <article class="case work-card" aria-labelledby="case-head" data-reveal>
         <div class="seam" aria-hidden="true"></div>
         <figure class="shot" data-slot="mark-rocket">
           <img src="media/mark-rocket-capsule-1300.jpg" srcset="media/mark-rocket-capsule-960.jpg 960w, media/mark-rocket-capsule-1300.jpg 1300w" sizes="(min-width: 60rem) 55vw, 100vw" width="1300" height="860" alt="Mark Rocket weightless in the New Shepard capsule, Earth’s horizon in the window behind him" loading="lazy" style="object-position: 50% 40%">
@@ -85,45 +110,71 @@
             <p class="result__fig">12+</p>
             <p>stories across 10 outlets, from 1News to Space.com. None ran the rich-tourist angle.</p>
           </div>
-          <p class="case__note">The fern plate at the top of this page was my pitch, made with KiwiFibre.</p>
+          <button type="button" class="work-toggle" aria-expanded="false" aria-controls="work-rocket-panel">
+            <span class="work-toggle__more">Learn more</span>
+            <span class="work-toggle__less">Show less</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="work-panel" id="work-rocket-panel" role="region" aria-labelledby="case-head">
+            <div class="work-panel__inner">
+              <p>I led PR and key messaging for Mark Rocket’s 2025 Blue Origin NS-32 flight, the first New Zealander in space. The work came weeks after a celebrity flight had turned opinion against space tourism. Coverage ran to 12+ stories across 10 outlets, from 1News to Space.com, and none used the rich-tourist angle.</p>
+              <p class="case__note">The fern plate at the top of this page was my pitch, made with KiwiFibre.</p>
+            </div>
+          </div>
           <a class="textlink" href="https://www.youtube.com/watch?v=sb9LyIxtcdM">Watch the flight video</a>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="section services" id="services" aria-labelledby="services-head">
+  <section class="section skills" id="do" aria-labelledby="do-head">
     <div class="container">
       <div class="seam" aria-hidden="true"></div>
-      <div class="head">
-        <h2 id="services-head">What I take on.</h2>
-        <p>Aerospace New Zealand is my main client. I have limited capacity, and I take on a small number of other projects when they are a good fit.</p>
+      <div class="head" data-reveal>
+        <h2 id="do-head">What I do.</h2>
+        <p>Marketing, brand and communications for events, with Aerospace New Zealand as my main client.</p>
       </div>
-      <ul class="offers">
-        <li class="offer offer--lead lock">
-          <div class="offer__intro">
-            <h3>Campaigns, PR and media</h3>
-            <p>The same kind of work I do for the NZ Aerospace Summit: brand and campaigns, PR and media, and marketing strategy and messaging.</p>
-            <a class="btn btn--light" href="#contact" data-interest="Enquiry">Get in touch</a>
-          </div>
-          <ul class="offer__list">
-            <li>Brand and campaign work</li>
-            <li>PR and media</li>
-            <li>Positioning and key messages</li>
-          </ul>
-        </li>
-      </ul>
+      <div class="skills-panel lock" data-reveal>
+        <p class="skills-intro">This is the work I do for the NZ Aerospace Summit, and for other projects when they are a good fit.</p>
+        <ul class="skill-groups">
+          <li>
+            <h3>Marketing</h3>
+            <ul class="skill-list">
+              <li>Campaign planning and delivery</li>
+              <li>Promotion strategy and channels</li>
+              <li>Content for LinkedIn and email</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Brand</h3>
+            <ul class="skill-list">
+              <li>Event identity and themes</li>
+              <li>Positioning and key messages</li>
+              <li>Templates, landing pages and print</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Communications for events</h3>
+            <ul class="skill-list">
+              <li>PR and media</li>
+              <li>Press messaging</li>
+              <li>Media kits and event communications</li>
+            </ul>
+          </li>
+        </ul>
+        <a class="btn btn--light" href="#contact" data-interest="Enquiry">Get in touch</a>
+      </div>
     </div>
   </section>
 
   <section class="section tint spec" aria-labelledby="spec-head">
     <div class="container">
       <div class="seam" aria-hidden="true"></div>
-      <div class="head">
+      <div class="head" data-reveal>
         <h2 id="spec-head">What I do to a spec sheet.</h2>
         <p>Examples, written for this page.</p>
       </div>
-      <ul class="pairs">
+      <ul class="pairs" data-reveal>
         <li><p class="who">For buyers</p><p class="was">AS9100D certified. 5-axis CNC. Ti-6Al-4V.</p><p class="now lock">Titanium parts built to the standard primes demand.</p></li>
         <li><p class="who">For investors</p><p class="was">TRL 6 Hall-effect thruster, 1.5 kW.</p><p class="now lock">Tested in conditions close to space. Next stop: orbit.</p></li>
         <li><p class="who">For talent</p><p class="was">GNC engineer. MATLAB/Simulink. Kalman filters.</p><p class="now lock">Write the code that keeps our spacecraft pointing true.</p></li>
@@ -134,7 +185,7 @@
   <section class="section about" id="about" aria-labelledby="about-head">
     <div class="container">
       <div class="seam" aria-hidden="true"></div>
-      <div class="about__grid">
+      <div class="about__grid" data-reveal>
         <figure class="portrait" data-slot="portrait">
           <img src="media/mek-tesfaye-600.jpg" width="600" height="600" alt="Mekdim Tesfaye, founder of Blacklight Studios" loading="lazy">
         </figure>
@@ -147,7 +198,7 @@
   <section class="band" id="contact" aria-labelledby="contact-head">
     <div class="container">
       <div class="seam" aria-hidden="true"></div>
-      <div class="band__grid">
+      <div class="band__grid" data-reveal>
         <h2 id="contact-head">Get in touch.</h2>
         <p>I have limited capacity and take on projects selectively. Tell me what you are building and who needs to understand it, and I’ll let you know what is realistic.</p>
         <form id="enquiry-form" class="enquiry" novalidate>
@@ -194,7 +245,7 @@
     <a class="wordmark" href="#top">Blacklight Studios</a>
     <ul class="foot__links">
       <li><a href="#work">Work</a></li>
-      <li><a href="#services">Services</a></li>
+      <li><a href="#do">What I do</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
