@@ -45,20 +45,25 @@
     return null;
   };
 
-  const applyInterest = (value) => {
+  const applyInterest = (value, opts = {}) => {
     value = value || '';
     interest.value = value;
     subject.value = value ? `${subject.dataset.base}: ${value}` : subject.dataset.base;
     const current = message.value.trim();
-    if (!current || Object.values(PRESETS).includes(current)) message.value = PRESETS[value] || '';
+    if (!current || Object.values(PRESETS).includes(current)) {
+      // from=blog keeps the interest tag but does not use the service-sheet preset,
+      // so a reader asked to paste copy is not given "I'd like to book a strategy call."
+      message.value = opts.from === 'blog' ? 'Here is what I would like feedback on:' : (PRESETS[value] || '');
+    }
   };
 
   document.querySelectorAll('a[href="#contact"][data-interest]').forEach((link) => {
     link.addEventListener('click', () => applyInterest(link.dataset.interest || ''));
   });
 
-  const fromQuery = new URLSearchParams(location.search).get('interest');
-  if (fromQuery) applyInterest(fromQuery);
+  const params = new URLSearchParams(location.search);
+  const fromQuery = params.get('interest');
+  if (fromQuery) applyInterest(fromQuery, { from: params.get('from') });
 
   form.querySelectorAll('[required]').forEach((field) => {
     field.addEventListener('input', () => field.setCustomValidity(''));
