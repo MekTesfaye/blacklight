@@ -45,15 +45,20 @@
     return null;
   };
 
+  const applyInterest = (value) => {
+    value = value || '';
+    interest.value = value;
+    subject.value = value ? `${subject.dataset.base}: ${value}` : subject.dataset.base;
+    const current = message.value.trim();
+    if (!current || Object.values(PRESETS).includes(current)) message.value = PRESETS[value] || '';
+  };
+
   document.querySelectorAll('a[href="#contact"][data-interest]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const value = link.dataset.interest || '';
-      interest.value = value;
-      subject.value = value ? `${subject.dataset.base}: ${value}` : subject.dataset.base;
-      const current = message.value.trim();
-      if (!current || Object.values(PRESETS).includes(current)) message.value = PRESETS[value] || '';
-    });
+    link.addEventListener('click', () => applyInterest(link.dataset.interest || ''));
   });
+
+  const fromQuery = new URLSearchParams(location.search).get('interest');
+  if (fromQuery) applyInterest(fromQuery);
 
   form.querySelectorAll('[required]').forEach((field) => {
     field.addEventListener('input', () => field.setCustomValidity(''));
