@@ -17,11 +17,15 @@
   /* The hero photograph sits under a night scrim with the accent's hue in it; type on it is white. */
   --color-night: oklch(13% 0.03 298); --color-scrim-strong: oklch(13% 0.03 298 / 0.88); --color-scrim-mid: oklch(13% 0.03 298 / 0.6); --color-scrim-soft: oklch(13% 0.03 298 / 0.34);
   --color-on-photo: oklch(99.4% 0 0); --color-on-photo-2: oklch(90% 0.008 298); --color-photo-rule: oklch(99.4% 0 0 / 0.16); --color-photo-edge: oklch(17% 0.022 298 / 0.08);
+  /* Behind an open sheet the page dims a little and blurs. */
+  --color-backdrop: oklch(13% 0.03 298 / 0.42);
   --color-ink: oklch(17% 0.022 298); --color-ink-2: oklch(34% 0.016 298); --color-muted: oklch(49% 0.012 298);
   --color-rule: oklch(90.5% 0.005 298); --color-rule-2: oklch(76% 0.009 298);
   --color-accent: oklch(32% 0.17 300); --color-accent-deep: oklch(25% 0.13 300); --color-accent-ink: oklch(99.4% 0 0); --color-focus: oklch(32% 0.17 300);
   /* Full fields of the purple, the blacklight switched on: the strategy container and the contact band. */
   --color-field: oklch(32% 0.17 300); --color-field-ink: oklch(99.4% 0 0); --color-field-rule: oklch(99.4% 0 0 / 0.3);
+  /* On the band: form field borders at 4.1:1 (the 0.3 rule is too faint to mark a field), and error text at 9.5:1. */
+  --color-field-line: oklch(99.4% 0 0 / 0.5); --color-field-error: oklch(90% 0.08 27);
   --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif; --font-body: "Rethink Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Michroma", ui-sans-serif, sans-serif;
   --radius-card: 0; --radius-pill: 2px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.035em;
