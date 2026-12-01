@@ -62,6 +62,14 @@ h1, h2, h3 { font-weight: 500; letter-spacing: var(--tracking-display); line-hei
 .nav__links a:not(.btn):hover { text-decoration-color: var(--color-accent); }
 .nav__links a:not(.btn):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .nav .btn { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.nav { position: relative; }
+.nav__links { margin-left: auto; }
+.nav__end { display: flex; align-items: center; gap: var(--space-sm); }
+.nav__toggle { display: none; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-pill); background: none; font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-ink); cursor: pointer; }
+.nav__toggle:hover { background: var(--color-paper-3); }
+.nav__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.nav__icon { position: relative; width: 14px; height: 14px; background: linear-gradient(var(--color-accent), var(--color-accent)) center / 2px 100% no-repeat, linear-gradient(var(--color-accent), var(--color-accent)) center / 100% 2px no-repeat; transition: transform var(--dur-short) var(--ease-out); }
+.nav.is-open .nav__icon { transform: rotate(45deg); }
 
 /* Hero: a photo window, locked. The brackets sit just outside it, on white. */
 .hero { padding-block: var(--space-md) var(--space-2xl); }
@@ -93,7 +101,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: var(--tracking-display); line-hei
 .tint { background: var(--color-tint); }
 .section .seam { margin-bottom: var(--space-2xl); }
 .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: end; margin-bottom: var(--space-2xl); }
-.head h2 { grid-column: 1 / span 7; font-size: var(--text-section); }
+.head h2, .head h1 { grid-column: 1 / span 7; font-size: var(--text-section); }
 .head p { grid-column: 8 / span 5; max-width: 40ch; font-size: var(--text-lead); color: var(--color-ink-2); }
 
 /* Work: two summits in photographs, then the flight */
@@ -121,6 +129,10 @@ h1, h2, h3 { font-weight: 500; letter-spacing: var(--tracking-display); line-hei
 .summits .work__open { grid-column: 2; justify-self: start; margin-top: var(--space-xs); }
 .case__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); }
 .case .textlink { position: relative; z-index: 1; }
+.case__links { font-size: var(--text-sm); color: var(--color-ink-2); }
+.case__links a { position: relative; z-index: 1; display: inline-block; padding-block: var(--space-2xs); text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+.case__links a:hover { color: var(--color-accent); }
+.case__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* Services: strategy leads in a blacklight-purple container with brackets locked on; four services follow in tinted containers, each opening a sheet */
 .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
@@ -146,6 +158,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: var(--tracking-display); line-hei
 .offer__intro { grid-column: 1 / span 6; display: grid; justify-items: start; gap: var(--space-lg); }
 .offer--lead h3 { font-size: var(--text-3xl); color: var(--color-field-ink); }
 .offer__intro p { max-width: 40ch; font-size: var(--text-lead); }
+.offer__intro .offer__first { margin-top: calc(-1 * var(--space-xs)); font-size: var(--text-md); opacity: 0.9; }
 .offer--lead .offer__list { grid-column: 8 / span 5; gap: var(--space-md); padding: 0 0 0 var(--space-xl); border-left: var(--rule-hair) solid var(--color-field-rule); }
 .btn--light { background: var(--color-paper); color: var(--color-accent); }
 .btn--light:hover { background: var(--color-paper-3); }
@@ -172,6 +185,12 @@ h1, h2, h3 { font-weight: 500; letter-spacing: var(--tracking-display); line-hei
 .sheet__list { display: grid; gap: var(--space-sm); margin: 0; padding: var(--space-lg) 0; list-style: none; border-block: var(--rule-hair) solid var(--color-rule); }
 .sheet .btn, .sheet .textlink { justify-self: start; }
 .sheet__note { font-size: var(--text-sm); color: var(--color-muted); }
+.sheet__aside { max-width: 52ch; color: var(--color-ink-2); }
+.sheet__aside a, .story dd a:not(.textlink) { text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+.sheet__aside a:hover, .story dd a:hover { color: var(--color-accent); }
+.story--lead { padding-top: 0; border-top: 0; }
+.story--lead dd { color: var(--color-ink); }
+.story--lead .textlink { display: flex; margin-top: var(--space-2xs); }
 .sheet__close { position: absolute; top: var(--space-xs); right: var(--space-xs); z-index: 1; width: 44px; height: 44px; border: 0; border-radius: var(--radius-pill); background: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
 .sheet__close::before { content: ""; position: absolute; inset: 0; width: 18px; height: 18px; margin: auto; transform: rotate(45deg); background: linear-gradient(var(--color-ink), var(--color-ink)) center / 2px 100% no-repeat, linear-gradient(var(--color-ink), var(--color-ink)) center / 100% 2px no-repeat; }
 .sheet__close:hover { background: var(--color-paper-3); }
@@ -215,14 +234,18 @@ html:not(.sheets) .sheet__card { max-height: none; overflow: visible; }
 .portrait > img { outline: 1px solid var(--color-photo-edge); outline-offset: -1px; }
 .about h2 { grid-column: 6 / span 7; font-size: var(--text-section); }
 .bio { grid-column: 6 / span 7; max-width: 54ch; font-size: var(--text-lg); line-height: 1.6; color: var(--color-ink-2); }
+.bio { display: grid; gap: var(--space-md); }
+.bio .textlink { display: inline; }
 
-/* The blacklight band: the enquiry form, and where we are. No email address is shown; enquiries go through the form */
+/* The blacklight band: the enquiry form, and where I am. No email address is shown; enquiries go through the form */
 .band { padding-block: var(--section-gap-s); background: var(--color-field); color: var(--color-field-ink); --hud: var(--color-field-ink); }
 .band .seam { margin-bottom: var(--space-2xl); background: var(--color-field-ink); }
 .band__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); }
 .band h2 { grid-column: 1 / span 9; font-size: var(--text-display-s); color: var(--color-field-ink); }
 .band__grid > p { grid-column: 1 / span 7; font-size: var(--text-lead); }
 .band .btn:focus-visible { outline-color: var(--color-field-ink); }
+/* A jump to #contact skips most of the band's top padding, so the Send button is on screen with the form */
+#contact { scroll-margin-top: calc(var(--space-md) - var(--section-gap-s)); }
 .enquiry { grid-column: 1 / span 7; position: relative; margin-top: var(--space-xl); }
 .enquiry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
 .enquiry-field { display: grid; gap: var(--space-xs); }
@@ -238,6 +261,9 @@ html:not(.sheets) .sheet__card { max-height: none; overflow: visible; }
 .enquiry-actions { margin-top: var(--space-lg); }
 .enquiry-msg { margin-top: var(--space-md); font-weight: 500; }
 .enquiry-msg.is-err { color: var(--color-field-error); }
+.enquiry-msg a, .enquiry-note a, .contact__link { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+.enquiry-msg a:focus-visible, .enquiry-note a:focus-visible, .contact__link:focus-visible { outline: 2px solid var(--color-field-ink); outline-offset: 2px; }
+.enquiry-note { margin-top: var(--space-md); max-width: 52ch; font-size: var(--text-sm); opacity: 0.85; }
 .contact { grid-column: 9 / span 4; display: grid; align-content: start; gap: var(--space-lg); margin: var(--space-xl) 0 0; }
 .contact dt { font-size: var(--text-sm); font-weight: 500; }
 .contact dd { margin: var(--space-2xs) 0 0; font-size: var(--text-lg); }
@@ -254,10 +280,10 @@ html:not(.js) .clock { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .frame.lock::before { animation: none; }
   .sheet[open], .sheet[open]::backdrop { animation: none; }
-  .plus, .offer, .offer h3, .post h3 { transition: none; }
+  .plus, .offer, .offer h3, .post h3, .nav__icon { transition: none; }
 }
 @media (max-width: 60rem) {
-  .head h2, .head p, .about h2, .about__grid > p, .band h2, .band__grid > p, .enquiry, .contact { grid-column: 1 / -1; }
+  .head h2, .head h1, .head p, .about h2, .about__grid > p, .band h2, .band__grid > p, .enquiry, .contact { grid-column: 1 / -1; }
   .summits, .offers { grid-template-columns: minmax(0, 1fr); }
   .post { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tag status" "body body"; row-gap: var(--space-sm); padding-block: var(--space-lg); }
   .post__tag { grid-area: tag; }
@@ -274,7 +300,18 @@ html:not(.js) .clock { display: none; }
   .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
-  .nav__more { display: none; }
+  .nav__toggle { display: inline-flex; }
+  .nav { gap: var(--space-sm); }
+  .nav__end { gap: var(--space-2xs); }
+  .nav__end .btn { padding: 0 var(--space-sm); }
+  .nav__links { position: absolute; top: 100%; left: 0; right: 0; z-index: var(--z-dropdown); display: none; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: var(--space-xs) var(--gutter) var(--space-md); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-md); }
+  .nav.is-open .nav__links { display: flex; }
+  .nav__links li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+  .nav__links a:not(.btn) { display: flex; min-height: 48px; }
+  html:not(.js) .nav { flex-wrap: wrap; }
+  html:not(.js) .nav__links { position: static; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 var(--space-lg); order: 3; width: 100%; padding: 0 0 var(--space-sm); border: 0; background: none; }
+  html:not(.js) .nav__links li + li { border: 0; }
+  html:not(.js) .nav__toggle { display: none; }
   .frame::after { background: repeating-linear-gradient(to right, var(--color-photo-rule) 0 1px, transparent 1px calc(100% / 3)), linear-gradient(to top, var(--color-scrim-strong) 0%, var(--color-scrim-mid) 60%, var(--color-scrim-soft) 100%); }
   .ticks i:nth-child(even) { display: none; }
   .frame { padding: var(--space-2xl) var(--space-lg) var(--space-xl); }
@@ -288,5 +325,19 @@ html:not(.js) .clock { display: none; }
   .offer--lead.lock::before { inset: var(--space-xs); --l: 16px; }
   .offer--lead h3 { font-size: var(--text-2xl); }
   .enquiry-grid { grid-template-columns: minmax(0, 1fr); }
+  .band .seam { margin-bottom: var(--space-lg); }
+  .enquiry { margin-top: var(--space-sm); }
+  .enquiry-grid { gap: var(--space-sm); }
+  .enquiry-field textarea { min-height: 6.5rem; }
   .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+  /* Wordmark on two lines so Menu and Get in touch both fit beside it */
+  .nav .wordmark { white-space: normal; max-width: 9em; line-height: 1.35; }
+}
+@media (max-width: 22.5rem) {
+  .nav__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav .wordmark { font-size: 0.75rem; }
+  .nav__toggle { min-width: 44px; justify-content: center; }
+  .nav { gap: var(--space-xs); }
 }

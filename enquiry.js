@@ -1,13 +1,22 @@
 /* Enquiry form: sends to Mek's inbox through FormSubmit, so no email address appears on the page.
-   Each Book a call button carries data-interest; it tags the email subject and starts the message. */
+   Each Get in touch or Talk about this button carries data-interest; it tags the email subject and starts the message.
+   A visit from a blog post (?interest=...&from=blog) also swaps the contact heading for the post's ask. */
 (() => {
   const ENDPOINT = 'https://formsubmit.co/ajax/9abb9cd76aea325fcc3a51e669157473';
-  const OK = 'Thanks, we’ll be in touch soon.';
-  const ERR = 'Sorry, that didn’t send. Please try again in a moment.';
+  const LINKEDIN = 'https://www.linkedin.com/in/mekdim-tesfaye';
+  const OK = 'Thanks, I’ll be in touch soon.';
+  const ERR = ['Sorry, that didn’t send. Please try again in a moment, or ', 'message me on LinkedIn', '.'];
+  // FormSubmit answers this way when the inbox has not confirmed the form yet: nothing reaches Mek, so say so.
+  const INACTIVE = ['Sorry, this form isn’t switched on yet, so your message didn’t reach me. Please ', 'message me on LinkedIn', ' instead.'];
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const BLOG_HEADS = {
+    'Marketing strategy and consulting': 'Send me your opening paragraph.',
+    'Conferences and events': 'Send me your shortlist.',
+    'Talent attraction': 'Send me your role ad.'
+  };
   const PRESETS = {
-    'Intro call': 'I’d like to book an intro call.',
-    'Marketing strategy and consulting': 'I’d like to book a strategy call.',
+    'General enquiry': '',
+    'Marketing strategy and consulting': 'I’d like to talk about marketing strategy.',
     'Branding for new entrants': 'I’d like to talk about branding for new entrants.',
     'Digital presence': 'I’d like to talk about our digital presence.',
     'Conferences and events': 'I’d like to talk about an upcoming conference.',
@@ -27,7 +36,14 @@
 
   const say = (text, ok) => {
     status.hidden = false;
-    status.textContent = text;
+    if (Array.isArray(text)) {
+      const link = document.createElement('a');
+      link.href = LINKEDIN;
+      link.textContent = text[1];
+      status.replaceChildren(text[0], link, text[2]);
+    } else {
+      status.textContent = text;
+    }
     status.classList.toggle('is-ok', ok);
     status.classList.toggle('is-err', !ok);
   };
@@ -50,7 +66,7 @@
     interest.value = value;
     subject.value = value ? `${subject.dataset.base}: ${value}` : subject.dataset.base;
     const current = message.value.trim();
-    if (!current || Object.values(PRESETS).includes(current)) {
+    if (!current || Object.values(PRESETS).includes(current) || current === 'Here is what I would like feedback on:') {
       // from=blog keeps the interest tag but does not use the service-sheet preset,
       // so a reader asked to paste copy is not given "I'd like to book a strategy call."
       message.value = opts.from === 'blog' ? 'Here is what I would like feedback on:' : (PRESETS[value] || '');
@@ -64,6 +80,8 @@
   const params = new URLSearchParams(location.search);
   const fromQuery = params.get('interest');
   if (fromQuery) applyInterest(fromQuery, { from: params.get('from') });
+  const head = document.querySelector('[data-contact-head]');
+  if (head && params.get('from') === 'blog' && BLOG_HEADS[fromQuery]) head.textContent = BLOG_HEADS[fromQuery];
 
   form.querySelectorAll('[required]').forEach((field) => {
     field.addEventListener('input', () => field.setCustomValidity(''));
@@ -111,7 +129,12 @@
       });
       const data = await res.json().catch(() => ({}));
       const text = String(data.message || '').toLowerCase();
-      const ok = res.ok && (data.success === true || data.success === 'true' || text.includes('submitted') || text.includes('activat'));
+      if (text.includes('activat')) {
+        say(INACTIVE, false);
+        send.disabled = false;
+        return;
+      }
+      const ok = res.ok && (data.success === true || data.success === 'true' || text.includes('submitted'));
       if (!ok) throw new Error('not sent');
       done();
     } catch {
