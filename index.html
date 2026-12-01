@@ -268,9 +268,13 @@
           <h1 id="hero-head">Marketing for aerospace and advanced aviation.</h1>
           <div class="hero__foot">
             <p class="lead">Aerospace marketing that wins contracts, funding and hires.</p>
-            <div class="actions">
-              <a class="btn btn--primary" href="#contact" data-interest="General enquiry">Get in touch</a>
-              <a class="btn btn--line" href="#work">See the work</a>
+            <div class="hero__cta">
+              <div class="actions">
+                <a class="btn btn--primary" href="#contact" data-interest="General enquiry">Tell me what you are working on</a>
+                <a class="btn btn--line" href="#work">See the work</a>
+              </div>
+              <p class="hero__micro">A conference, a raise, a rebrand or a hire. A short message is enough to start.</p>
+              <a class="hero__link" href="avalon/">Exhibiting at Avalon 2027? See the options and prices</a>
             </div>
           </div>
         </div>
@@ -314,6 +318,11 @@
                   <div><dt>What I did</dt><dd><ul><li>Designed the Open Skies identity</li><li>Designed the landing page, print flyer and media kit</li><li>Ran the campaign</li></ul></dd></div>
                 </dl>
               <p class="sheet__note">Event photography by others. My brand work is on the screens and lectern.</p>
+              <div class="sheet__cta">
+                <h3>Planning a summit or conference?</h3>
+                <p>I designed the brand and ran the campaign. Tell me what you are planning and who needs to turn up.</p>
+                <a class="btn btn--primary" href="#contact" data-interest="Conferences and events">Talk about my event</a>
+              </div>
             </div>
           </dialog>
         </li>
@@ -343,6 +352,11 @@
                   <div><dt>The brief</dt><dd>New Zealand’s largest aerospace networking event, held at Te Pae Christchurch on 1 and 2 October 2026.</dd></div>
                   <div><dt>What I did</dt><dd><ul><li>Came up with the theme, Look Up, Lean In, and ran the campaign</li><li>Advised on promotion strategy and channels</li><li>Created promotional material and branded content templates</li><li>Handled PR and media</li></ul></dd></div>
                 </dl>
+              <div class="sheet__cta">
+                <h3>Planning a summit or conference?</h3>
+                <p>I set the theme and ran the campaign. Tell me what you are planning and who needs to turn up.</p>
+                <a class="btn btn--primary" href="#contact" data-interest="Conferences and events">Talk about my event</a>
+              </div>
             </div>
           </dialog>
         </li>
@@ -386,6 +400,11 @@
                   <div><dt>The coverage</dt><dd>Outlets included 1News, NZ Herald, Stuff, The Press, Otago Daily Times and Space.com. The coverage told the story of a Christchurch kid’s dream and a win for New Zealand aerospace.</dd></div>
                 </dl>
               <a class="textlink" href="https://www.youtube.com/watch?v=sb9LyIxtcdM">Watch the flight video</a>
+              <div class="sheet__cta">
+                <h3>Need a story told carefully?</h3>
+                <p>I set the messaging and PR strategy, then ran it. Tell me what you are announcing and who needs to hear it.</p>
+                <a class="btn btn--primary" href="#contact" data-interest="Marketing strategy and consulting">Talk about my story</a>
+              </div>
             </div>
           </dialog>
       </article>
@@ -433,7 +452,8 @@
                 <li>Sales and investor decks</li>
                 <li>Product renders from your CAD files</li>
               </ul>
-              <a class="btn btn--primary" href="#contact" data-interest="Branding for new entrants">Talk about this</a>
+              <p class="sheet__prompt">Tell me what you are moving into and who needs to believe you.</p>
+              <a class="btn btn--primary" href="#contact" data-interest="Branding for new entrants">Talk about my branding</a>
             </div>
           </dialog>
         </li>
@@ -454,14 +474,15 @@
                 <li>Search optimisation, so buyers find you</li>
                 <li>Analytics and monthly reporting</li>
               </ul>
-              <a class="btn btn--primary" href="#contact" data-interest="Digital presence">Talk about this</a>
+              <p class="sheet__prompt">Tell me where buyers look for you now, and what they find.</p>
+              <a class="btn btn--primary" href="#contact" data-interest="Digital presence">Talk about my digital presence</a>
             </div>
           </dialog>
         </li>
         <li class="offer">
           <h3>Conferences and events</h3>
           <p class="offer__line">Arrive at the show with meeting requests already sent.</p>
-          <p class="offer__link"><a class="textlink" href="avalon/">Heading to Avalon 2027?</a></p>
+          <p class="offer__link"><a class="textlink" href="avalon/">Exhibiting at Avalon 2027? See the options and prices</a></p>
           <button class="offer__open" type="button" data-sheet="svc-events" aria-haspopup="dialog">What’s included<span class="plus" aria-hidden="true"></span></button>
           <dialog class="sheet" id="svc-events" aria-labelledby="svc-events-title">
             <button class="sheet__close" type="button" data-close aria-label="Close"></button>
@@ -476,8 +497,9 @@
                 <li>Photos, video and posts from the floor</li>
                 <li>Follow-up that turns business cards into calls</li>
               </ul>
-              <p><a class="textlink" href="avalon/">Heading to Avalon 2027?</a></p>
-              <a class="btn btn--primary" href="#contact" data-interest="Conferences and events">Talk about this</a>
+              <p><a class="textlink" href="avalon/">Exhibiting at Avalon 2027? See the options and prices</a></p>
+              <p class="sheet__prompt">Tell me which event, and who you most want to meet.</p>
+              <a class="btn btn--primary" href="#contact" data-interest="Conferences and events">Talk about my event</a>
             </div>
           </dialog>
         </li>
@@ -499,7 +521,8 @@
                 <li>LinkedIn content from your engineers</li>
                 <li>Graduate and university outreach</li>
               </ul>
-              <a class="btn btn--primary" href="#contact" data-interest="Talent attraction">Talk about this</a>
+              <p class="sheet__prompt">Tell me the role, and what the engineer would actually work on.</p>
+              <a class="btn btn--primary" href="#contact" data-interest="Talent attraction">Talk about hiring engineers</a>
             </div>
           </dialog>
         </li>
@@ -568,7 +591,7 @@
         <h2 id="contact-head" data-contact-head>Tell me what you’re working on.</h2>
         <p>A conference, a raise, a rebrand or a hire. Tell me what you are building and who needs to understand it.</p>
         <!-- Enquiries go to Mek's inbox through FormSubmit (endpoint in enquiry.js). No email address is shown on the page. -->
-        <form id="enquiry-form" class="enquiry" novalidate>
+        <form id="enquiry-form" class="enquiry" data-ok="Thanks. Your message has reached me. I will read it and come back to you." novalidate>
           <input type="text" name="_honey" class="enquiry-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_subject" value="Blacklight Studios enquiry" data-base="Blacklight Studios enquiry">
           <input type="hidden" name="_template" value="table">
@@ -593,9 +616,12 @@
             </p>
           </div>
           <div class="enquiry-actions">
-            <button type="submit" class="btn btn--light">Send enquiry</button>
+            <button type="submit" class="btn btn--light">Send my message</button>
           </div>
           <p class="enquiry-msg" role="status" hidden></p>
+          <div class="enquiry-next" hidden>
+            <p>While you wait, read the <a href="blog/">notes on aerospace marketing</a> or <a href="#work">see the work</a>.</p>
+          </div>
           <p class="enquiry-note">What you share stays between us. The form is sent through <a href="https://formsubmit.co/">FormSubmit</a> to my inbox.</p>
         </form>
         <dl class="contact">
@@ -617,6 +643,7 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#blog">Blog</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="avalon/">Avalon 2027</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="https://www.linkedin.com/in/mekdim-tesfaye">LinkedIn</a></li>
     </ul>

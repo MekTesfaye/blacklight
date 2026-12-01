@@ -1,22 +1,31 @@
 /* Enquiry form: sends to Mek's inbox through FormSubmit, so no email address appears on the page.
-   Each Get in touch or Talk about this button carries data-interest; it tags the email subject and starts the message.
+   Each enquiry button carries data-interest; it tags the email subject and starts the message.
+   An Avalon tier button carries "Avalon 2027: <tier>", so the subject and message name the option chosen.
    A visit from a blog post (?interest=...&from=blog) also swaps the contact heading for the post's ask. */
 (() => {
   const ENDPOINT = 'https://formsubmit.co/ajax/9abb9cd76aea325fcc3a51e669157473';
   const LINKEDIN = 'https://www.linkedin.com/in/mekdim-tesfaye';
-  const OK = 'Thanks, I’ll be in touch soon.';
+  // The page can set its own confirmation with data-ok on the form.
+  const OK = 'Thanks. Your message has reached me. I will read it and come back to you.';
   const ERR = ['Sorry, that didn’t send. Please try again in a moment, or ', 'message me on LinkedIn', '.'];
   // FormSubmit answers this way when the inbox has not confirmed the form yet: nothing reaches Mek, so say so.
   const INACTIVE = ['Sorry, this form isn’t switched on yet, so your message didn’t reach me. Please ', 'message me on LinkedIn', ' instead.'];
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const BLOG_HEADS = {
     'Marketing strategy and consulting': 'Send me your opening paragraph.',
-    'Conferences and events': 'Send me your shortlist.',
+    'Conferences and events': 'Tell me about your event.',
     'Talent attraction': 'Send me your role ad.'
   };
+  const AVALON_HEAD = 'Tell me about your Avalon plans.';
   const CONTACT_HEADS = {
-    'Avalon 2027': 'Tell me about your Avalon plans.'
+    'Avalon 2027': AVALON_HEAD,
+    'Avalon 2027: Stand ready': AVALON_HEAD,
+    'Avalon 2027: Outreach before you fly': AVALON_HEAD,
+    'Avalon 2027: Show week support': AVALON_HEAD
   };
+  // A visitor arriving from a post starts with a neutral line, not a request for a review.
+  const BLOG_PRESET = 'Here is what I am working on:';
+  const OLD_BLOG_PRESET = 'Here is what I would like feedback on:';
   const PRESETS = {
     'General enquiry': '',
     'Marketing strategy and consulting': 'I’d like to talk about marketing strategy.',
@@ -24,7 +33,10 @@
     'Digital presence': 'I’d like to talk about our digital presence.',
     'Conferences and events': 'I’d like to talk about an upcoming conference.',
     'Talent attraction': 'I’d like to talk about attracting engineers.',
-    'Avalon 2027': 'I’d like to talk about our Avalon plans.'
+    'Avalon 2027': 'I’d like to talk about our Avalon plans.',
+    'Avalon 2027: Stand ready': 'I’d like to talk about Stand ready (A$1,200) for Avalon 2027.',
+    'Avalon 2027: Outreach before you fly': 'I’d like to talk about Outreach before you fly (A$2,900) for Avalon 2027.',
+    'Avalon 2027: Show week support': 'I’d like to talk about Show week support (A$7,500 plus travel) for Avalon 2027.'
   };
 
   const form = document.getElementById('enquiry-form');
@@ -37,6 +49,9 @@
   const contact = form.querySelector('[name=email_or_phone]');
   const status = form.querySelector('.enquiry-msg');
   const send = form.querySelector('[type=submit]');
+  const next = form.querySelector('.enquiry-next');
+  const okText = form.dataset.ok || OK;
+  const newTab = form.hasAttribute('data-newtab');
 
   const say = (text, ok) => {
     status.hidden = false;
@@ -44,6 +59,7 @@
       const link = document.createElement('a');
       link.href = LINKEDIN;
       link.textContent = text[1];
+      if (newTab) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
       status.replaceChildren(text[0], link, text[2]);
     } else {
       status.textContent = text;
@@ -53,9 +69,10 @@
   };
 
   const done = () => {
-    say(OK, true);
+    say(okText, true);
+    if (next) next.hidden = false;
     send.hidden = true;
-    form.querySelectorAll('input:not([type=hidden]), textarea, button').forEach((el) => { el.disabled = true; });
+    form.querySelectorAll('input:not([type=hidden]), textarea, select, button').forEach((el) => { el.disabled = true; });
   };
 
   const kindOf = (value) => {
@@ -73,10 +90,10 @@
     interest.value = value;
     subject.value = value ? `${subject.dataset.base}: ${value}` : subject.dataset.base;
     const current = message.value.trim();
-    if (!current || Object.values(PRESETS).includes(current) || current === 'Here is what I would like feedback on:') {
+    if (!current || Object.values(PRESETS).includes(current) || current === BLOG_PRESET || current === OLD_BLOG_PRESET) {
       // from=blog keeps the interest tag but does not use the service-sheet preset,
-      // so a reader asked to paste copy is not given "I'd like to book a strategy call."
-      message.value = opts.from === 'blog' ? 'Here is what I would like feedback on:' : (PRESETS[value] || '');
+      // so a reader asked to send their draft is not given "I'd like to book a strategy call."
+      message.value = opts.from === 'blog' ? BLOG_PRESET : (PRESETS[value] || '');
     }
     if (head) {
       if (opts.from === 'blog' && BLOG_HEADS[value]) head.textContent = BLOG_HEADS[value];

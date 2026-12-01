@@ -4,7 +4,7 @@
    existing section, step, offers, and contact-band patterns. */
 
 .landing-hero { padding-block: var(--space-2xl) var(--space-3xl); }
-.landing-hero .seam { margin-bottom: var(--space-2xl); }
+.landing-hero .seam { margin-bottom: var(--space-xl); }
 .landing-kicker {
   grid-column: 1 / span 9;
   margin: 0;
@@ -82,6 +82,21 @@
     linear-gradient(var(--color-field-ink), var(--color-field-ink)) center / 100% 1.5px no-repeat;
 }
 .plan--recommended .plan__tag { opacity: 0.85; }
+/* The card heading and price took the global dark heading colour on the purple card (about 1.4 to 1). White on the card purple is well above 4.5 to 1. */
+.plan--recommended h3,
+.plan--recommended .plan__price,
+.plan--recommended .plan__block h4 { color: var(--color-field-ink); }
+.plan--recommended .plan__tag { opacity: 1; }
+
+/* A button at the foot of each card, so the price has something to click. */
+.plan { align-content: start; }
+.plan__cta { display: grid; gap: var(--space-sm); justify-items: start; margin-top: var(--space-sm); }
+.plan__cta p { margin: 0; max-width: 40ch; font-size: var(--text-sm); color: var(--color-ink-2); }
+.plan--recommended .plan__cta p { color: var(--color-field-ink); }
+.plan--recommended .btn:focus-visible { outline-color: var(--color-field-ink); }
+.plans-help { max-width: 65ch; margin-top: var(--space-lg); color: var(--color-ink-2); }
+.plans-help strong { color: var(--color-ink); font-weight: 500; }
+.plans-help .textlink { display: inline; min-height: 0; padding: 0; }
 .plans-note, .plans-gst { max-width: 65ch; margin-top: var(--space-xl); color: var(--color-ink-2); }
 .plans-gst { margin-top: var(--space-md); font-size: var(--text-sm); }
 
@@ -227,6 +242,11 @@
   color: var(--color-ink);
 }
 .mid-cta { margin-top: var(--space-2xl); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.cta-micro { max-width: 52ch; margin: var(--space-md) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+.after-faq { margin-top: var(--space-2xl); }
+.after-cta { display: grid; gap: var(--space-2xs); justify-items: start; margin-top: var(--space-xl); }
+.after-cta p { margin: 0; max-width: 52ch; font-size: var(--text-sm); color: var(--color-ink-2); }
+.landing-hero .band__grid > .hero-note { grid-column: 1 / span 9; max-width: none; margin-top: calc(-1 * var(--space-xs)); font-size: var(--text-sm); }
 @media (max-width: 60rem) {
   .landing-kicker, .landing-hero h1, .landing-meta, .open ul, .proof li, .proof .year, .proof__body, .proof-note p { grid-column: 1 / -1; }
   .landing-hero h1 { max-width: none; }
