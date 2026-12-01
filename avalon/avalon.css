@@ -1,0 +1,133 @@
+/* Avalon landing page: same instrument panel as the rest of the site.
+   A typographic hero on the blacklight field (no airshow photograph,
+   so the page never looks like official AMDA material), then the
+   existing section, step, offers, and contact-band patterns. */
+
+.landing-hero { padding-block: var(--space-2xl) var(--space-3xl); }
+.landing-hero .seam { margin-bottom: var(--space-2xl); }
+.landing-kicker {
+  grid-column: 1 / span 9;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-field-ink);
+  opacity: 0.85;
+}
+.landing-hero h1 {
+  grid-column: 1 / span 9;
+  max-width: 22ch;
+  font-size: var(--text-display-s);
+  color: var(--color-field-ink);
+}
+.landing-hero .band__grid > p { max-width: 48ch; }
+.landing-meta {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.proof { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.proof li {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: baseline;
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+.proof .year { grid-column: 1 / span 3; margin: 0; font-size: var(--text-sm); font-weight: 500; color: var(--color-accent); }
+.proof__body { grid-column: 4 / span 7; display: grid; gap: var(--space-sm); max-width: 65ch; }
+.proof__body h3 { font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1.1; }
+.proof__body p { color: var(--color-ink-2); }
+.proof-note {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  margin-top: var(--space-xl);
+}
+.proof-note p { grid-column: 4 / span 7; max-width: 65ch; color: var(--color-ink-2); }
+
+.faq { display: grid; margin: 0; }
+.faq details {
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: 65ch;
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) center / 1.5px 100% no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) center / 100% 1.5px no-repeat;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.faq details[open] summary::after { transform: rotate(90deg); }
+.faq details p {
+  margin-top: var(--space-md);
+  max-width: 65ch;
+  color: var(--color-ink-2);
+}
+.faq summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+
+.landing-disclaimer {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2xl);
+  max-width: 52ch;
+  font-size: var(--text-sm);
+  opacity: 0.75;
+}
+
+
+
+.step__body h3 { font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1.1; }
+.open ul {
+  grid-column: 4 / span 7;
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 65ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-ink-2);
+}
+.open li { position: relative; padding-left: var(--space-lg); }
+.open li::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.78em;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) center / 1.5px 100% no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) center / 100% 1.5px no-repeat;
+}
+.head .textlink, .open .textlink, .proof-note .textlink, .proof-note p .textlink { display: inline; min-height: 0; padding: 0; }
+
+@media (max-width: 60rem) {
+  .landing-kicker, .landing-hero h1, .landing-meta, .open ul { grid-column: 1 / -1; }
+  .landing-hero h1 { max-width: none; }
+  .proof li, .proof .year, .proof__body, .proof-note p { grid-column: 1 / -1; }
+  .proof li { row-gap: var(--space-sm); padding-block: var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after { transition: none; }
+}

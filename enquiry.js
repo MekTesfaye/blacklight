@@ -14,13 +14,17 @@
     'Conferences and events': 'Send me your shortlist.',
     'Talent attraction': 'Send me your role ad.'
   };
+  const CONTACT_HEADS = {
+    'Avalon 2027': 'Tell me about your Avalon plans.'
+  };
   const PRESETS = {
     'General enquiry': '',
     'Marketing strategy and consulting': 'I’d like to talk about marketing strategy.',
     'Branding for new entrants': 'I’d like to talk about branding for new entrants.',
     'Digital presence': 'I’d like to talk about our digital presence.',
     'Conferences and events': 'I’d like to talk about an upcoming conference.',
-    'Talent attraction': 'I’d like to talk about attracting engineers.'
+    'Talent attraction': 'I’d like to talk about attracting engineers.',
+    'Avalon 2027': 'I’d like to talk about our Avalon plans.'
   };
 
   const form = document.getElementById('enquiry-form');
@@ -61,6 +65,9 @@
     return null;
   };
 
+  const head = document.querySelector('[data-contact-head]');
+  const defaultHead = head ? head.textContent : '';
+
   const applyInterest = (value, opts = {}) => {
     value = value || '';
     interest.value = value;
@@ -71,6 +78,11 @@
       // so a reader asked to paste copy is not given "I'd like to book a strategy call."
       message.value = opts.from === 'blog' ? 'Here is what I would like feedback on:' : (PRESETS[value] || '');
     }
+    if (head) {
+      if (opts.from === 'blog' && BLOG_HEADS[value]) head.textContent = BLOG_HEADS[value];
+      else if (CONTACT_HEADS[value]) head.textContent = CONTACT_HEADS[value];
+      else head.textContent = defaultHead;
+    }
   };
 
   document.querySelectorAll('a[href="#contact"][data-interest]').forEach((link) => {
@@ -80,8 +92,7 @@
   const params = new URLSearchParams(location.search);
   const fromQuery = params.get('interest');
   if (fromQuery) applyInterest(fromQuery, { from: params.get('from') });
-  const head = document.querySelector('[data-contact-head]');
-  if (head && params.get('from') === 'blog' && BLOG_HEADS[fromQuery]) head.textContent = BLOG_HEADS[fromQuery];
+  else if (interest.value) applyInterest(interest.value);
 
   form.querySelectorAll('[required]').forEach((field) => {
     field.addEventListener('input', () => field.setCustomValidity(''));

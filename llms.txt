@@ -1,6 +1,6 @@
 # Blacklight Studios
 
-> Marketing for aerospace and advanced aviation. I help aerospace companies explain their work to the buyers, investors and engineers they need.
+> Aerospace marketing that wins contracts, funding and hires.
 
 Blacklight Studios is the sole-trader practice of Mekdim Tesfaye. I am based in Brisbane and the Gold Coast, and I work with teams across Australia and New Zealand. When you work with Blacklight Studios, you work with me.
 
@@ -12,6 +12,7 @@ This site covers the work, the services, and short notes on reaching buyers, inv
 
 - [Home](https://mektesfaye.github.io/blacklight/): Marketing for aerospace and advanced aviation, the work, services, notes and contact.
 - [Notes on aerospace marketing](https://mektesfaye.github.io/blacklight/blog/): Short, practical reads on reaching buyers, investors and engineers.
+- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Leave Avalon with booked meetings and qualified leads, not a stack of business cards. For exhibitors and first-time exhibitors at the Australian International Airshow.
 
 ## Work
 
@@ -31,6 +32,7 @@ This site covers the work, the services, and short notes on reaching buyers, inv
 - [Branding for new entrants](https://mektesfaye.github.io/blacklight/#svc-brand): Look like you belong from the first meeting. For suppliers and companies moving into aerospace, and for teams that skipped branding.
 - [Digital presence](https://mektesfaye.github.io/blacklight/#svc-digital): Website, social and email that keep buyers warm.
 - [Conferences and events](https://mektesfaye.github.io/blacklight/#svc-events): Arrive at the show with meetings booked. For exhibitors, speakers and first-time attendees who want meetings, not just foot traffic.
+- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Pre-show work for companies exhibiting, or thinking of exhibiting, at the Australian International Airshow.
 - [Talent attraction](https://mektesfaye.github.io/blacklight/#svc-talent): Make engineers want to apply. A newer service, so there is no client case study here yet.
 
 ## Contact

@@ -139,6 +139,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: var(--tracking-display); line-hei
 .offer { position: relative; display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-xl); background: var(--color-tint); border: var(--rule-hair) solid var(--color-rule); transition: border-color var(--dur-short) var(--ease-out); }
 .offer h3 { font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1.1; transition: color var(--dur-short) var(--ease-out); }
 .offer__line { max-width: 40ch; margin-bottom: var(--space-md); color: var(--color-ink-2); }
+.offer__link { position: relative; z-index: 1; margin-top: calc(-1 * var(--space-sm)); }
 .offer__open { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); width: 100%; min-height: 44px; margin-top: auto; padding: var(--space-md) 0 0; border: 0; border-top: var(--rule-hair) solid var(--color-rule-2); background: none; font: 500 var(--text-sm)/1.2 var(--font-body); color: var(--color-ink); text-align: left; cursor: pointer; }
 .offer__list { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
 .offer__list li, .sheet__list li, .story li, .post__tag { position: relative; padding-left: var(--space-lg); }
