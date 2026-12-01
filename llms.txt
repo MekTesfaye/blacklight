@@ -4,7 +4,7 @@
 
 Blacklight Studios is the sole-trader practice of Mekdim Tesfaye. I am based in Brisbane and the Gold Coast, and I work with teams across Australia and New Zealand. When you work with Blacklight Studios, you work with me.
 
-I have a background in aircraft engineering and aerospace startups, and have spent five years on marketing strategy, campaigns, PR and brand across aerospace and geospatial technology. I worked at Aerospace New Zealand and sat on its committee.
+I have a background in aircraft engineering and aerospace startups, and have spent five years on marketing strategy, campaigns, PR and brand across aerospace and geospatial technology. I worked at Aerospace New Zealand from March 2023 to May 2025 and sat on its committee. Since 2025 they have been a client.
 
 This site covers the work, the services, and short notes on reaching buyers, investors and engineers. Project sheets live on the home page; the links below go to each sheet.
 
@@ -12,27 +12,27 @@ This site covers the work, the services, and short notes on reaching buyers, inv
 
 - [Home](https://mektesfaye.github.io/blacklight/): Marketing for aerospace and advanced aviation, the work, services, notes and contact.
 - [Notes on aerospace marketing](https://mektesfaye.github.io/blacklight/blog/): Short, practical reads on reaching buyers, investors and engineers.
-- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Leave Avalon with booked meetings and qualified leads, not a stack of business cards. For exhibitors and first-time exhibitors at the Australian International Airshow.
+- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Ask for your Avalon meetings before you fly. Fixed-price plans for exhibitors, from A$1,200: shortlist, meeting requests written for you to send, and a one-page capability statement. Prices in Australian dollars. No GST applies.
 
 ## Work
 
 - [Open Skies](https://mektesfaye.github.io/blacklight/#case-2025): Brand and campaign for the NZ Aerospace Summit 2025, for Aerospace New Zealand. 750+ attendees, and one brand carried from the landing page to the lectern.
 - [Look Up, Lean In](https://mektesfaye.github.io/blacklight/#case-2026): Theme and campaign for the NZ Aerospace Summit 2026, for Aerospace New Zealand. Record ticket revenue and 600+ attendees. Held at Te Pae Christchurch on 1 and 2 October 2026.
-- [First New Zealander in space](https://mektesfaye.github.io/blacklight/#case-mark-rocket): Messaging and PR for Mark Rocket’s Blue Origin flight on 31 May 2025, which made him the first New Zealander in space. At least 12 stories across 10 outlets, including 1News, NZ Herald, Stuff, The Press, Otago Daily Times and Space.com. None ran the rich-tourist angle.
+- [First New Zealander in space](https://mektesfaye.github.io/blacklight/#case-mark-rocket): Messaging and PR for Mark Rocket’s Blue Origin flight on 31 May 2025, which made him the first New Zealander in space. Coverage included 1News, NZ Herald, Stuff, The Press, Otago Daily Times and Space.com.
 
 ## Notes
 
 - [Job ads engineers actually read](https://mektesfaye.github.io/blacklight/blog/job-ads-engineers-actually-read.html): Lead with the problem they will solve, not a list of tools, so the right engineer can tell whether to apply.
 - [Your TRL is not your story](https://mektesfaye.github.io/blacklight/blog/your-trl-is-not-your-story.html): How to explain technology readiness so an investor, a buyer or a journalist can repeat it to someone else, not just write the number down.
-- [Book the meetings before you fly](https://mektesfaye.github.io/blacklight/blog/book-the-meetings-before-you-fly.html): A week-by-week plan for suppliers heading to their first aerospace conference, so the trip ends with meetings booked, not business cards.
+- [Book the meetings before you fly](https://mektesfaye.github.io/blacklight/blog/book-the-meetings-before-you-fly.html): A week-by-week plan for suppliers heading to their first aerospace conference, so the trip ends with a plan and a follow-up, not a stack of business cards.
 
 ## Services
 
 - [Marketing strategy and consulting](https://mektesfaye.github.io/blacklight/#services): I plan backwards from your business goal: a contract, a raise, a new market or a hire. I work hourly or monthly and will quote before any work starts.
 - [Branding for new entrants](https://mektesfaye.github.io/blacklight/#svc-brand): Look like you belong from the first meeting. For suppliers and companies moving into aerospace, and for teams that skipped branding.
 - [Digital presence](https://mektesfaye.github.io/blacklight/#svc-digital): Website, social and email that keep buyers warm.
-- [Conferences and events](https://mektesfaye.github.io/blacklight/#svc-events): Arrive at the show with meetings booked. For exhibitors, speakers and first-time attendees who want meetings, not just foot traffic.
-- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Pre-show work for companies exhibiting, or thinking of exhibiting, at the Australian International Airshow, including a booth messaging framework, stand messaging and follow-up.
+- [Conferences and events](https://mektesfaye.github.io/blacklight/#svc-events): Arrive at the show with meeting requests already sent. For exhibitors, speakers and first-time attendees who want meetings, not just foot traffic.
+- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Fixed-price plans for Avalon 2027 exhibitors. Stand ready A$1,200. Outreach before you fly A$2,900 (recommended). Show week support A$7,500 plus travel at cost. Prices in Australian dollars. No GST applies.
 - [Talent attraction](https://mektesfaye.github.io/blacklight/#svc-talent): Make engineers want to apply. A newer service, so there is no client case study here yet.
 
 ## Contact
