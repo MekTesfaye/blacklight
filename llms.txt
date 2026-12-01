@@ -32,7 +32,7 @@ This site covers the work, the services, and short notes on reaching buyers, inv
 - [Branding for new entrants](https://mektesfaye.github.io/blacklight/#svc-brand): Look like you belong from the first meeting. For suppliers and companies moving into aerospace, and for teams that skipped branding.
 - [Digital presence](https://mektesfaye.github.io/blacklight/#svc-digital): Website, social and email that keep buyers warm.
 - [Conferences and events](https://mektesfaye.github.io/blacklight/#svc-events): Arrive at the show with meetings booked. For exhibitors, speakers and first-time attendees who want meetings, not just foot traffic.
-- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Pre-show work for companies exhibiting, or thinking of exhibiting, at the Australian International Airshow.
+- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Pre-show work for companies exhibiting, or thinking of exhibiting, at the Australian International Airshow, including a booth messaging framework, stand messaging and follow-up.
 - [Talent attraction](https://mektesfaye.github.io/blacklight/#svc-talent): Make engineers want to apply. A newer service, so there is no client case study here yet.
 
 ## Contact
