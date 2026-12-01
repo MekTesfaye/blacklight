@@ -277,6 +277,15 @@ html:not(.js) .clock { display: none; }
 .foot__links a:hover { text-decoration-color: var(--color-accent); }
 .foot__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .legal { font-size: var(--text-sm); color: var(--color-muted); }
+.prose { max-width: 62ch; color: var(--color-ink-2); }
+.prose h2 { margin-top: var(--space-xl); font-size: var(--text-title); color: var(--color-ink); }
+.prose p, .prose li { font-size: var(--text-lg); line-height: 1.6; }
+.prose ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); }
+.prose a { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+.prose a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.privacy-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+.privacy-updated, #analytics-status { font-size: var(--text-sm); color: var(--color-muted); }
+
 
 @media (prefers-reduced-motion: reduce) {
   .frame.lock::before { animation: none; }

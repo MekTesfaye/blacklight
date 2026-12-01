@@ -148,6 +148,9 @@
       const ok = res.ok && (data.success === true || data.success === 'true' || text.includes('submitted'));
       if (!ok) throw new Error('not sent');
       done();
+      if (window.blTrack && typeof window.blTrack.lead === 'function') {
+        window.blTrack.lead({ interest: interest.value || '' });
+      }
     } catch {
       say(ERR, false);
       send.disabled = false;

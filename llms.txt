@@ -38,4 +38,5 @@ This site covers the work, the services, and short notes on reaching buyers, inv
 ## Contact
 
 - [Get in touch](https://mektesfaye.github.io/blacklight/#contact): The enquiry form on the home page. What you share stays between us.
+- [Privacy](https://mektesfaye.github.io/blacklight/privacy.html): How enquiries are handled, and the analytics tools used on this site.
 - [Mekdim Tesfaye on LinkedIn](https://www.linkedin.com/in/mekdim-tesfaye): Message me on LinkedIn.
