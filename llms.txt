@@ -4,7 +4,7 @@
 
 Blacklight Studios is the sole-trader practice of Mekdim Tesfaye. I am based in Brisbane and the Gold Coast, and I work with teams across Australia and New Zealand. When you work with Blacklight Studios, you work with me.
 
-I have a background in aircraft engineering and aerospace startups, and have spent five years on marketing strategy, campaigns, PR and brand across aerospace and geospatial technology. I worked at Aerospace New Zealand from March 2023 to May 2025 and sat on its committee. Since 2025 they have been a client.
+I have a background in aircraft engineering and aerospace startups, and have spent five years on marketing strategy, campaigns, PR and brand across aerospace and geospatial technology. I worked at Aerospace New Zealand from March 2023 to May 2025 and sat on its committee.
 
 This site covers the work, the services, and short notes on reaching buyers, investors and engineers. Project sheets live on the home page; the links below go to each sheet.
 
@@ -12,7 +12,7 @@ This site covers the work, the services, and short notes on reaching buyers, inv
 
 - [Home](https://mektesfaye.github.io/blacklight/): Marketing for aerospace and advanced aviation, the work, services, notes and contact.
 - [Notes on aerospace marketing](https://mektesfaye.github.io/blacklight/blog/): Short, practical reads on reaching buyers, investors and engineers.
-- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): Ask for your Avalon meetings before you fly. Fixed-price plans for exhibitors, from A$1,200: shortlist, meeting requests written for you to send, and a one-page capability statement. Prices in Australian dollars. No GST applies.
+- [Avalon 2027](https://mektesfaye.github.io/blacklight/avalon/): If the first time a buyer hears from you is at the stand, you are already late. Ask before you fly, with a shortlist, messages from your own accounts, and a one-page capability statement. Fixed-price plans for exhibitors, from A$1,200. Prices in Australian dollars. No GST applies.
 
 ## Work
 
