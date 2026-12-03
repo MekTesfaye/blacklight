@@ -279,7 +279,6 @@ html:not(.sheets) .sheet__card { max-height: none; overflow: visible; }
 .sheet__cta h3 { font-size: var(--text-xl); letter-spacing: -0.02em; line-height: 1.1; }
 .sheet__cta p { margin: 0; max-width: 52ch; color: var(--color-ink-2); }
 .hero__cta { display: grid; justify-items: start; gap: var(--space-sm); }
-.hero__micro { margin: 0; font-size: var(--text-sm); color: var(--color-on-photo-2); max-width: 34ch; }
 .hero__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--color-on-photo); text-decoration: underline; text-underline-offset: 0.3em; }
 .hero__link:focus-visible { outline: 2px solid var(--color-on-photo); outline-offset: 2px; }
 .enquiry-note { margin-top: var(--space-md); max-width: 52ch; font-size: var(--text-sm); opacity: 0.85; }
