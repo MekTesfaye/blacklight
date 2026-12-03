@@ -296,6 +296,71 @@ html:not(.js) .clock { display: none; }
 .foot__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .legal { font-size: var(--text-sm); color: var(--color-muted); }
 
+
+/* Event counters: a proof strip under the hero. Figures use the same display
+   size as the Mark Rocket result, with the accent plus sitting still beside them. */
+.events { padding-block: var(--space-2xl) var(--space-3xl); }
+.events .seam { margin-bottom: var(--space-2xl); }
+.counters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.counters li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  padding: 0 var(--gap-columns);
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+.counters li:first-child { padding-left: 0; border-left: 0; }
+.counters li:last-child { padding-right: 0; }
+.counter__fig {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-figure);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.9;
+  color: var(--color-ink);
+}
+.counter__num { min-width: 1ch; }
+.counter__num[data-count="40"],
+.counter__num[data-count="15"] { min-width: 2ch; }
+.counter__plus {
+  margin-left: 0.06em;
+  font-size: 0.48em;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--color-accent);
+  transform: translateY(0.12em);
+}
+.counter__label {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.counter__def {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+@media (max-width: 40rem) {
+  .events { padding-block: var(--space-xl) var(--space-2xl); }
+  .events .seam { margin-bottom: var(--space-xl); }
+  .counters li { padding: 0 var(--space-sm); }
+  .counter__fig { font-size: clamp(2.5rem, 14vw, 3.25rem); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .frame.lock::before { animation: none; }
   .sheet[open], .sheet[open]::backdrop { animation: none; }
