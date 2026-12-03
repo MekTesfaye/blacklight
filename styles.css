@@ -342,8 +342,7 @@ html:not(.js) .clock { display: none; }
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 .counter--lead .counter__fig { font-size: clamp(4.5rem, 8vw, 6.75rem); }
-.counter--lead .counter__copy { gap: var(--space-sm); padding-bottom: 0.12em; }
-.counter--lead .counter__label { font-size: var(--text-xl); }
+.counter--lead .counter__copy { padding-bottom: 0.2em; }
 .counter--lead .counter__def {
   max-width: 22em;
   font-size: var(--text-lead);
@@ -352,9 +351,7 @@ html:not(.js) .clock { display: none; }
 
 .counters__row {
   display: grid;
-  grid-template-columns: auto auto;
-  justify-content: start;
-  column-gap: var(--space-3xl);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -366,9 +363,8 @@ html:not(.js) .clock { display: none; }
   align-items: end;
 }
 .counters__row .counter + .counter {
-  padding-left: var(--space-3xl);
+  padding-left: var(--gap-columns);
   border-left: var(--rule-hair) solid var(--color-rule);
-  margin-left: 0;
 }
 .counters__row .counter__fig { font-size: clamp(2.5rem, 4vw, 3.25rem); }
 .counters__row .counter__copy { padding-bottom: 0.08em; }
