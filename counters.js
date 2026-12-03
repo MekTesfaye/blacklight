@@ -40,7 +40,7 @@
       io.unobserve(entry.target);
       entry.target.querySelectorAll('.counter__num[data-count]').forEach(run);
     });
-  }, { threshold: 0.4, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.25, rootMargin: '0px 0px -6% 0px' });
 
   const strip = document.querySelector('.counters');
   if (strip) io.observe(strip);
