@@ -24,7 +24,17 @@
 <link rel="preload" href="fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js'); if (window.HTMLDialogElement) document.documentElement.classList.add('sheets');</script>
+<link rel="stylesheet" href="scroll-intros.css">
+<script>
+document.documentElement.classList.add('js');
+if (window.HTMLDialogElement) document.documentElement.classList.add('sheets');
+try {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intros-static');
+  else document.documentElement.classList.add('scroll-intros');
+} catch (err) {
+  document.documentElement.classList.add('intros-static');
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -323,7 +333,7 @@
     <div class="container">
       <div class="seam" aria-hidden="true"></div>
       <div class="head">
-        <h2 id="work-head">Two summits and a first in space.</h2>
+        <h2 id="work-head">Two summits and <span class="emph">a first in space</span>.</h2>
         <p>Brand and campaigns for New Zealand’s national aerospace summit, and PR for Mark Rocket.</p>
       </div>
       <ol class="summits">
@@ -570,7 +580,7 @@
     <div class="container">
       <div class="seam" aria-hidden="true"></div>
       <div class="head">
-        <h2 id="blog-head">Notes on aerospace marketing.</h2>
+        <h2 id="blog-head">Notes on <span class="emph">aerospace marketing</span>.</h2>
         <p>Short, practical reads on reaching buyers, investors and engineers. <a class="textlink" href="blog/">All notes</a></p>
       </div>
       <!-- Blog: newest post first. A post reads "Coming soon" until it is live. To publish one, link its title
@@ -691,6 +701,8 @@
 <script src="hud.js"></script>
 <script src="sheets.js"></script>
 <script src="counters.js"></script>
+<script src="scroll-intros.js"></script>
+<script>if (document.documentElement.classList.contains('scroll-intros') && !document.documentElement.hasAttribute('data-intros-ready')) { document.documentElement.classList.remove('scroll-intros'); document.documentElement.classList.add('intros-static'); }</script>
 <script src="enquiry.js"></script>
 </body>
 </html>

@@ -1,0 +1,126 @@
+/* Homepage scroll intros. Hidden start states live only under html.scroll-intros,
+   which is set by JS when motion is allowed. html.intros-static is the reduced-motion
+   (and failed-observer) resting state: everything visible, no motion.
+   After a lock-on, white corner brackets remain on the work photos and the about portrait.
+   .emph phrases settle in the accent purple. Layout, spacing and other colours at rest
+   are unchanged. */
+
+html.scroll-intros .seam-intro:not(.is-drawn) {
+  --seam-ink: var(--color-rule);
+  background-color: transparent;
+  background-image: linear-gradient(var(--seam-ink), var(--seam-ink));
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
+}
+
+html.scroll-intros .band .seam-intro:not(.is-drawn) {
+  --seam-ink: var(--color-field-ink);
+}
+
+html.scroll-intros .seam-intro.is-drawn {
+  --seam-ink: var(--color-rule);
+  background-color: transparent;
+  background-image: linear-gradient(var(--seam-ink), var(--seam-ink));
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
+  transition: background-size 0.7s var(--ease-out);
+}
+
+html.scroll-intros .band .seam-intro.is-drawn {
+  --seam-ink: var(--color-field-ink);
+}
+
+html.scroll-intros .seam-intro:not(.is-drawn)::before,
+html.scroll-intros .seam-intro:not(.is-drawn)::after {
+  opacity: 0;
+}
+
+html.scroll-intros .seam-intro.is-drawn::before,
+html.scroll-intros .seam-intro.is-drawn::after {
+  opacity: 1;
+  transition: opacity 0.32s var(--ease-out);
+}
+
+html.scroll-intros .seam-intro.is-drawn::before { transition-delay: 0.04s; }
+html.scroll-intros .seam-intro.is-drawn::after { transition-delay: 0.66s; }
+
+/* Lock-on brackets: same construction as .lock::before. Inset so the opening
+   scale stays inside overflow:hidden on the photograph. */
+html.intros-static .intro-lock::after,
+html.scroll-intros .intro-lock::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  pointer-events: none;
+  /* White, like the brackets on the purple strategy container: purple vanishes on the dark photos. */
+  --c: var(--color-on-photo);
+  --l: 20px;
+  --w: 2px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w), linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w), linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w), linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w), linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l);
+  background-repeat: no-repeat;
+}
+
+html.scroll-intros .intro-lock:not(.is-locked)::after {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+html.scroll-intros .intro-lock.is-locked::after {
+  animation: lock-on var(--dur-lock) var(--ease-out) 0.18s both;
+}
+
+/* Photo reveal: a thin horizontal slit that opens quickly. */
+html.scroll-intros .intro-photo:not(.is-revealed) {
+  clip-path: inset(calc(50% - 1px) 0 calc(50% - 1px) 0);
+}
+
+html.scroll-intros .intro-photo.is-revealed {
+  clip-path: inset(0);
+  transition: clip-path 0.55s var(--ease-out);
+}
+
+/* Staggered rise: 14px, fade, delay set per item by JS. */
+html.scroll-intros .intro-rise:not(.is-in) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html.scroll-intros .intro-rise.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: var(--intro-delay, 0s);
+}
+
+html.scroll-intros .offer.intro-rise.is-in {
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  transition-delay: var(--intro-delay, 0s), var(--intro-delay, 0s), 0s;
+}
+
+/* Heading fade, then the marked phrase moves from muted grey to purple. */
+.emph { color: var(--color-accent); }
+
+html.scroll-intros .intro-head:not(.is-in) {
+  opacity: 0;
+}
+
+html.scroll-intros .intro-head.is-in {
+  opacity: 1;
+  transition: opacity 0.65s var(--ease-out);
+}
+
+html.scroll-intros .intro-head:not(.is-in) .emph {
+  color: var(--color-muted);
+}
+
+html.scroll-intros .intro-head.is-in .emph {
+  color: var(--color-accent);
+  transition: color 0.75s var(--ease-out) 0.22s;
+}
